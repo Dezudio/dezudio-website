@@ -1,2 +1,7 @@
+# Sends plain HTTP requests to HTTPS.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
 # Serves the site's own 404 page for missing addresses.
 ErrorDocument 404 /404.html
