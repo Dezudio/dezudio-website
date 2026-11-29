@@ -1,0 +1,35 @@
+name: Publish Test Copy
+
+# Builds main and publishes it to the gh-pages branch, which serves
+# test.dezudio.com. Publish Site later uploads that build to production.
+on:
+  push:
+    branches:
+      - main
+
+# Publishing to gh-pages pushes to this repo.
+permissions:
+  contents: write
+
+concurrency:
+  # A push to main publishes the build that production will later ship,
+  # so each run finishes.
+  group: ${{ github.workflow }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Publish to the gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          cname: test.dezudio.com
