@@ -21,7 +21,7 @@ const pages = [
   '/latest/',
   '/about/ashley-deal/',
   '/about/raelynn-oleary/',
-  '/404/',
+  '/404.html',
 ];
 // One width inside each breakpoint: <tb(640), tb, md(1024), lg(1920), xl(2280)
 const widths = [360, 800, 1440, 2000, 2560];

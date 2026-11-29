@@ -1,0 +1,52 @@
+---
+// A responsive image that keeps its aspect ratio at any width the classes
+// give it. The sizer reserves the space and the picture fills the wrapper.
+import { Picture } from 'astro:assets';
+
+const {
+  src,
+  alt,
+  class: className,
+  loading = 'lazy',
+  objectFit,
+  objectPosition,
+} = Astro.props;
+const { width, height } = src;
+
+const sizer = `data:image/svg+xml;charset=utf-8,%3Csvg height='${height}' width='${width}' xmlns='http://www.w3.org/2000/svg' version='1.1'%3E%3C/svg%3E`;
+const sizes = `(min-width: ${width}px) ${width}px, 100vw`;
+const widths = [Math.round(width / 4), Math.round(width / 2), width];
+const style = [
+  objectFit && `object-fit: ${objectFit}`,
+  objectPosition && `object-position: ${objectPosition}`,
+]
+  .filter(Boolean)
+  .join('; ');
+---
+
+<div class:list={['image-wrapper', className]}>
+  <div class="image-sizer" style={`max-width: ${width}px`}>
+    <img alt="" aria-hidden="true" src={sizer} />
+  </div>
+  {src.format === 'svg' ? (
+    <img
+      alt={alt}
+      decoding="async"
+      height={height}
+      loading={loading}
+      src={src.src}
+      style={style || undefined}
+      width={width}
+    />
+  ) : (
+    <Picture
+      alt={alt}
+      loading={loading}
+      quality={50}
+      sizes={sizes}
+      src={src}
+      style={style || undefined}
+      widths={widths}
+    />
+  )}
+</div>

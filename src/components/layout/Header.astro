@@ -1,0 +1,91 @@
+---
+import Image from '../Image.astro';
+import logo from '../../images/svg/dezudio.svg';
+
+const { pageTitle } = Astro.props;
+
+const navLinkClass = `
+  block md:inline
+  self-end
+  ml-6 mt-6 md:mt-0
+  text-dezudiorange text-right
+  text-nav-sm lg:text-nav-lg xl:text-nav-xl
+  hover:font-sans-bold
+`;
+
+const headerClassName = `
+  font-sans-reg text-base
+  gap-2 md:gap-16
+  grid grid-cols-2 md:grid-cols-12
+  mx-auto
+  pt-5 md:pt-14 lg:pt-6
+  w-sm tb:w-tb md:w-md lg:w-lg xl:w-xl
+`;
+
+const navLinks = [
+  { href: '/about/', label: 'About' },
+  { href: '/latest/', label: 'Latest' },
+];
+---
+
+<header class={headerClassName}>
+  <div class="flex-1">
+    <a class="bg-white hover:bg-dezudiorange float-left" href="/">
+      <div class="float-left hover:brightness-0 hover:invert py-1 text-nav-sm">
+        <Image
+          alt="Dezudio Wordmark"
+          class="w-24 md:w-20 lg:w-32"
+          loading="eager"
+          src={logo}
+        />
+      </div>
+    </a>
+  </div>
+
+  <div class="visible md:invisible block md:hidden text-right relative">
+    <button
+      aria-expanded="false"
+      aria-label="Toggle navigation menu"
+      class="absolute top-2 right-0 nav-burger"
+      data-menu-button
+      type="button"
+    >
+      <div></div>
+      <div></div>
+      <div></div>
+    </button>
+    <nav class="absolute top-10 right-0 invisible" data-menu>
+      {navLinks.map(({ href, label }) => (
+        <a
+          class:list={[navLinkClass, { 'font-sans-bold': pageTitle === label }]}
+          href={href}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  </div>
+
+  <nav class="md:col-end-13 md:col-start-6 float-right invisible md:visible hidden md:block text-right">
+    {navLinks.map(({ href, label }) => (
+      <a
+        class:list={[navLinkClass, { 'font-sans-bold': pageTitle === label }]}
+        href={href}
+      >
+        {label}
+      </a>
+    ))}
+  </nav>
+  <script>
+    // Opens and closes the mobile menu. The open class turns the bars into an X.
+    const button = document.querySelector('[data-menu-button]');
+    const menu = document.querySelector('[data-menu]');
+
+    button?.addEventListener('click', () => {
+      const open = button.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+      menu?.classList.toggle('visible', open);
+      menu?.classList.toggle('invisible', !open);
+    });
+  </script>
+</header>

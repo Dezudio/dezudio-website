@@ -1,5 +1,9 @@
-import * as React from 'react';
-import { Link } from 'gatsby';
+---
+// A team member's bio page. The default slot holds the headshot, and the
+// main and side slots hold the bio and the "why you want" list.
+import Document from './Document.astro';
+
+const { name, role, title, previousHref, nextHref } = Astro.props;
 
 const bioLinkClass = `
   block
@@ -51,14 +55,6 @@ const nextLinkClass = `
   w-auto md:w-auto
 `;
 
-export const bioProfileImageClassName = `
-  tb:col-span-2 tb:justify-self-end md:justify-self-start row-span-2
-  tb:mr-5 md:mr-0
-  h-bio-headshot-sm tb:h-bio-headshot-tb md:h-bio-headshot-md lg:h-bio-headshot-lg xl:h-bio-headshot-xl
-  rounded-full
-  w-bio-headshot-sm tb:w-bio-headshot-tb md:w-bio-headshot-md lg:w-bio-headshot-lg xl:w-bio-headshot-xl
-`;
-
 const profileTitleClassName = `
   col-start-3 col-span-full
   font-condensed-bold
@@ -73,15 +69,6 @@ const profileContentClassName = `
   ml-0 md:ml-0
 `;
 
-export const bioParagraphClassName = `
-  mb-7.5 tb:mb-4.5 md:mb-10
-  pb-10 sm:pb-0 md:pr-1 xl:pr-0
-`;
-
-export const bioListClassName = 'list-disc pl-6';
-
-export const bioListItemClassName = 'pb-5 last:pb-2.5';
-
 const profileSideClassName = `
   bg-grey-light font-sans-reg
   text-bio-side-sm lg:text-bio-side-lg xl:text-bio-side-xl
@@ -94,38 +81,33 @@ const profileSideHeadingClassName = `
   mb-5 block
 `;
 
-const BioLayout = ({
-  name,
-  role,
-  fromPerson,
-  toPerson,
-  mainContent,
-  sideContent,
-  children,
-}) => (
+const firstName = name.split(' ')[0];
+---
+
+<Document title={title}>
   <main>
-    <Link aria-label="Return to About" className={closeLinkClass} to="..">
+    <a aria-label="Return to About" class={closeLinkClass} href="/about/">
       <svg
         width="25"
         height="25"
         viewBox="0 0 25 25"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <g stroke="#F45D48" strokeWidth="4" fill="none" fillRule="evenodd">
-          <path d="M2 23.397 23.213 2.183" />
-          <path d="m2.187 2 20.839 21.58" />
+        <g stroke="#F45D48" stroke-width="4" fill="none" fill-rule="evenodd">
+          <path d="M2 23.397 23.213 2.183"></path>
+          <path d="m2.187 2 20.839 21.58"></path>
         </g>
       </svg>
-    </Link>
-    <div className="font-body text-base text-blue-dark">
-      <section className={bioSectionClass}>
-        <Link
+    </a>
+    <div class="font-body text-base text-blue-dark">
+      <section class={bioSectionClass}>
+        <a
           aria-label="Previous team member"
-          className={previousLinkClass}
-          to={fromPerson}
+          class={previousLinkClass}
+          href={previousHref}
         >
           <svg
-            className="svg-arrow"
+            class="svg-arrow"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 35.13 19.26"
           >
@@ -133,38 +115,36 @@ const BioLayout = ({
               <path
                 fill="#f15e49"
                 stroke="#f15e49"
-                strokeMiterlimit="10"
-                strokeWidth=".75"
+                stroke-miterlimit="10"
+                stroke-width=".75"
                 d="M9.76.87v7.26h25v3h-25v7.26L.54 9.63 9.76.87z"
                 data-name="Layer 1"
-              />
+              ></path>
             </g>
           </svg>
-          <span className="visible md:hidden"> Previous</span>
-        </Link>
-        <div className={sectionBodyClass}>
-          {children}
-          <h1 className={profileTitleClassName}>
-            {name}, <span className="font-condensed">{role}</span>
+          <span class="visible md:hidden"> Previous</span>
+        </a>
+        <div class={sectionBodyClass}>
+          <slot />
+          <h1 class={profileTitleClassName}>
+            {name}, <span class="font-condensed">{role}</span>
           </h1>
-          <div className={profileContentClassName}>
-            <div className="font-serif-reg lg:w-60p">{mainContent}</div>
-            <div className={profileSideClassName}>
-              <div className={profileSideHeadingClassName}>
-                Here’s why you want {name.split(' ')[0]} on your project:
+          <div class={profileContentClassName}>
+            <div class="font-serif-reg lg:w-60p">
+              <slot name="main" />
+            </div>
+            <div class={profileSideClassName}>
+              <div class={profileSideHeadingClassName}>
+                Here’s why you want {firstName} on your project:
               </div>
-              {sideContent}
+              <slot name="side" />
             </div>
           </div>
         </div>
-        <Link
-          aria-label="Next team member"
-          className={nextLinkClass}
-          to={toPerson}
-        >
-          <span className="visible md:hidden">Next </span>
+        <a aria-label="Next team member" class={nextLinkClass} href={nextHref}>
+          <span class="visible md:hidden">Next </span>
           <svg
-            className="svg-arrow"
+            class="svg-arrow"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 35.13 19.26"
           >
@@ -172,17 +152,15 @@ const BioLayout = ({
               <path
                 fill="#f15e49"
                 stroke="#f15e49"
-                strokeMiterlimit="10"
-                strokeWidth=".75"
+                stroke-miterlimit="10"
+                stroke-width=".75"
                 d="M25.38 18.39v-7.26h-25v-3h25V.87l9.21 8.76-9.21 8.76z"
                 data-name="Layer 1"
-              />
+              ></path>
             </g>
           </svg>
-        </Link>
+        </a>
       </section>
     </div>
   </main>
-);
-
-export default BioLayout;
+</Document>

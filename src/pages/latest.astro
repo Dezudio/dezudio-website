@@ -1,5 +1,5 @@
-import * as React from 'react';
-import Layout from '../components/layout/Layout';
+---
+import Layout from '../components/layout/Layout.astro';
 
 const contentWidthClassName = `
   mx-auto
@@ -73,47 +73,37 @@ const callToActionLinkClass = `
   tb:ml-8
   w-37 md:w-auto
 `;
+---
 
-const LatestPage = () => {
-  return (
-    <Layout pageTitle="Latest">
-      {/* Latest Section */}
-      <div className={sectionWrapperClass}>
-        <section className={latestSectionClass}>
-          <h2 className={headingClass}>Latest</h2>
-          <h3 className={taglineClass}>Dezudio is always up to something.</h3>
-          <div className={bodyClass}>
-            <p className={paragraphClass}>
-              As a proud, woman-owned small business, we love independent
-              working, and helping others take on entrepreneurial design roles
-              as freelancers, independent consultants, and business owners.
-            </p>
-            <p className={paragraphClass}>
-              In addition to our design practice, we teach graduate courses in
-              design. We are involved with the design communities in our
-              respective cities through design organizations and volunteer
-              roles, and sometimes speak at conferences.
-            </p>
-          </div>
-        </section>
+<Layout pageTitle="Latest" title="Latest - Dezudio">
+  {/* Latest Section */}
+  <div class={sectionWrapperClass}>
+    <section class={latestSectionClass}>
+      <h2 class={headingClass}>Latest</h2>
+      <h3 class={taglineClass}>Dezudio is always up to something.</h3>
+      <div class={bodyClass}>
+        <p class={paragraphClass}>
+          As a proud, woman-owned small business, we love independent working,
+          and helping others take on entrepreneurial design roles as
+          freelancers, independent consultants, and business owners.
+        </p>
+        <p class={paragraphClass}>
+          In addition to our design practice, we teach graduate courses in
+          design. We are involved with the design communities in our respective
+          cities through design organizations and volunteer roles, and sometimes
+          speak at conferences.
+        </p>
       </div>
+    </section>
+  </div>
 
-      {/* Follow Us Section */}
-      <div className={sectionWrapperClass}>
-        <section className={callToActionClass}>
-          <h3 className={callToActionHeadingClass}>Follow us.</h3>
-          <a
-            className={callToActionLinkClass}
-            href="https://www.instagram.com/dezudio"
-          >
-            Go to Instagram &rarr;
-          </a>
-        </section>
-      </div>
-    </Layout>
-  );
-};
-
-export default LatestPage;
-
-export const Head = () => <title>Latest - Dezudio</title>;
+  {/* Follow Us Section */}
+  <div class={sectionWrapperClass}>
+    <section class={callToActionClass}>
+      <h3 class={callToActionHeadingClass}>Follow us.</h3>
+      <a class={callToActionLinkClass} href="https://www.instagram.com/dezudio">
+        Go to Instagram &rarr;
+      </a>
+    </section>
+  </div>
+</Layout>

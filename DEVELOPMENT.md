@@ -1,4 +1,4 @@
-# Running the site locally
+# Running the Site Locally
 
 Preview changes on your own computer before publishing them. To edit text
 without any of this, see [README.md](README.md).
@@ -26,7 +26,7 @@ Once per computer.
 
    It takes a few minutes and prints a lot. Warnings are fine.
 
-## Working on the site
+## Working on the Site
 
 In Terminal, from the project folder:
 
@@ -34,7 +34,7 @@ In Terminal, from the project folder:
 npm run develop
 ```
 
-Preview at [http://localhost:8000](http://localhost:8000), reloading as you
+Preview at [http://localhost:4321](http://localhost:4321), reloading as you
 save. `Control` + `C` stops it.
 
 Before starting work, **Fetch origin** and **Pull origin** in GitHub Desktop.
@@ -56,19 +56,24 @@ To publish, commit and push in GitHub Desktop. Your changes reach
 site only updates when someone publishes a release, so pushing is safe. The
 release steps are in [README.md](README.md).
 
-## Where things are
+## Where Things Are
 
 ```
 src/pages/        One file per page of the site
 src/components/   Reusable pieces, grouped by the page that uses them
 src/images/       Photos and logos
-src/styles/       global.css, which holds the colours, fonts and sizes
+src/lib/          Code that builds the site icons
+src/styles/       global.css, which holds the colors, fonts and sizes
 ```
 
-Styling uses [Tailwind](https://tailwindcss.com/docs), so colours and spacing
-are set with class names like `text-dezudiorange` and `pb-10` instead of a
+The site is built with [Astro](https://docs.astro.build). Each `.astro` file
+is HTML with a block of JavaScript at the top, between `---` lines, that sets
+up what the HTML uses.
+
+Styling uses [Tailwind](https://tailwindcss.com/docs), so colors and spacing
+are set with class names such as `text-dezudiorange` and `pb-10` instead of a
 separate stylesheet. Those names come from the `@theme` block at the top of
-`src/styles/global.css`, which is also where you add a new colour or size.
+`src/styles/global.css`, which is also where you add a new color or size.
 
 The screen size names are custom to this site:
 
