@@ -33,3 +33,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           cname: test.dezudio.com
+          # Commits even when the build is unchanged, so gh-pages always
+          # names the latest main commit that Publish Site checks for.
+          allow_empty_commit: true
