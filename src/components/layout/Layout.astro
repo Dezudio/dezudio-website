@@ -1,0 +1,28 @@
+---
+import Document from './Document.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+
+const { pageTitle, title } = Astro.props;
+
+const h1Style = `
+  height: 1px;
+  left: -9999px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+`;
+---
+
+<Document title={title}>
+  <main>
+    <h1 style={h1Style}>{`${pageTitle} - Dezudio`}</h1>
+    <Header pageTitle={pageTitle} />
+    <div class="font-body text-base text-blue-dark">
+      <slot />
+    </div>
+    <Footer />
+  </main>
+</Document>

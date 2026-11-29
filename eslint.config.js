@@ -1,14 +1,12 @@
-const js = require('@eslint/js');
-const globals = require('globals');
-const react = require('eslint-plugin-react');
-const reactHooks = require('eslint-plugin-react-hooks');
-const prettier = require('eslint-config-prettier');
+import js from '@eslint/js';
+import astro from 'eslint-plugin-astro';
+import prettier from 'eslint-config-prettier';
+import globals from 'globals';
 
-module.exports = [
-  { ignores: ['.cache/', 'public/'] },
+export default [
+  { ignores: ['.astro/', 'dist/'] },
   js.configs.recommended,
-  react.configs.flat.recommended,
-  reactHooks.configs.flat['recommended-latest'],
+  ...astro.configs.recommended,
   prettier,
   {
     languageOptions: {
@@ -18,16 +16,6 @@ module.exports = [
         ...globals.browser,
         ...globals.node,
       },
-      parserOptions: {
-        ecmaFeatures: { jsx: true },
-      },
-    },
-    settings: {
-      react: { version: 'detect' },
-    },
-    rules: {
-      'react/prop-types': 'off',
-      'react/react-in-jsx-scope': 'off',
     },
   },
 ];

@@ -5,41 +5,33 @@
   "description": "Dezudio",
   "author": "Meg Richards",
   "keywords": [
-    "gatsby"
+    "astro"
   ],
+  "type": "module",
   "scripts": {
-    "develop": "gatsby develop",
-    "start": "gatsby develop",
-    "build": "gatsby build",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
+    "develop": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "lint": "eslint .",
     "lint:fix": "npm run lint -- --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
-  "dependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "gatsby": "^5.14.0",
-    "gatsby-plugin-image": "^3.14.0",
-    "gatsby-plugin-manifest": "^5.14.0",
-    "gatsby-plugin-postcss": "^6.16.0",
-    "gatsby-plugin-sharp": "^5.14.0",
-    "gatsby-source-filesystem": "^5.14.0",
-    "gatsby-transformer-sharp": "^5.14.0",
-    "postcss": "^8.5.32",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.3"
-  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^9.39.5",
+    "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.13.0",
     "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
     "puppeteer-core": "^25.16.0"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
   }
 }

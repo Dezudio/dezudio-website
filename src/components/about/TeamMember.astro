@@ -1,0 +1,36 @@
+---
+// A team member's card on the About page. The default slot holds the
+// headshot. Pass href for an outside profile, or to for a bio page.
+
+const { name, role, to, href } = Astro.props;
+
+const linkClassName = `
+  block
+  font-sans-reg
+  my-0
+  text-dezudiorange
+  text-link-sm
+  w-auto md:w-auto
+  sm:text-biolink-sm md:text-biolink-md lg:text-biolink-lg xl:text-biolink-xl
+  tb:pt-2.5 sm:pb-6 tb:pb-0
+`;
+---
+
+<article class="text-center">
+  <slot />
+  <h2 class="font-condensed-bold mt-2 -mx-5 text-5xs md:text-profile-md lg:text-profile-lg xl:text-profile-xl">
+    {name}
+  </h2>
+  <h3 class="font-condensed -mx-5 text-5xs md:text-profile-md lg:text-profile-lg xl:text-profile-xl">
+    {role}
+  </h3>
+  {href ? (
+    <a class={linkClassName} href={href}>
+      LinkedIn &rarr;
+    </a>
+  ) : (
+    <a class={linkClassName} href={to}>
+      Bio &rarr;
+    </a>
+  )}
+</article>

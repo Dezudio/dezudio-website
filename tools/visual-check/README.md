@@ -14,10 +14,10 @@ ImageMagick's `compare` for the pixel check.
 
 ```sh
 # Build what you are comparing against
-git stash && npm run build && mv public /tmp/before && npm run clean
+git stash && npm run build && mv dist /tmp/before
 
 # Build your changes
-git stash pop && npm run build && cp -r public /tmp/after
+git stash pop && npm run build && cp -r dist /tmp/after
 
 # Serve both
 python3 -m http.server 9101 -d /tmp/before &

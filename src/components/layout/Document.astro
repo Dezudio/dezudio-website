@@ -1,0 +1,41 @@
+---
+// The HTML shell every page shares.
+import { iconSizes } from '../../lib/icons';
+import '../../styles/global.css';
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" />
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="anonymous" />
+    {iconSizes.map((size) => (
+      <link
+        rel="apple-touch-icon"
+        sizes={`${size}x${size}`}
+        href={`/icons/icon-${size}x${size}.png`}
+      />
+    ))}
+    {/* Loading the font stylesheet from the head lets the browser fetch the
+         fonts while it parses the HTML. The preconnects cover the stylesheet
+         host and the font host. */}
+    <link rel="preconnect" href="https://cloud.typenetwork.com" />
+    <link
+      rel="preconnect"
+      href="https://fastly-cloud.typenetwork.com"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cloud.typenetwork.com/projects/5808/fontface.css"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
