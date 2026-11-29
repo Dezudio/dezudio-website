@@ -5,4 +5,4 @@
 [build.environment]
   # Without this Netlify falls back to the Node version pinned in the
   # site's build settings.
-  NODE_VERSION = "24"
+  NODE_VERSION = "26"

@@ -14,7 +14,7 @@ Once per computer.
 
 2. **Node**, the LTS version from [nodejs.org](https://nodejs.org). The
    `.nvmrc` file in the project holds the version this site needs, currently
-   24, and the Node you install should start with that number.
+   26, and the Node you install should start with that number.
 
 3. **The site's parts.** In Terminal, `cd` to the project folder and run
    `npm ci`:
