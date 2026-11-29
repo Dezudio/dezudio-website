@@ -1,21 +1,21 @@
-# Dezudio Frontdoor
+# Dezudio Website
 
 ## Update Procedure
 
-1. [Edit Files](https://github.com/Dezudio/dezudio-website/tree/main/src) on GitHub and commit the changes with a message
-1. [Wait](https://github.com/Dezudio/dezudio-website/actions/workflows/build.yml) for the build process to finish
-1. [Review Changes](https://test.dezudio.com) on the [test site](https://test.dezudio.com) or on the [backup test site](https://dezudio.netlify.app)
-1. [Continue Editing](https://github.com/Dezudio/dezudio-website/tree/main/src) until ready to deploy
-1. [Create a Release](https://github.com/Dezudio/dezudio-website/releases/new) with a version number bigger than the last (v1 -> v2). Title and description are optional
-1. [Wait](https://github.com/Dezudio/dezudio-website/actions/workflows/deploy.yml) for the deployment to finish
-1. [Review Changes](https://www.dezudio.com) on the production site
+1. [Edit files](https://github.com/Dezudio/dezudio-website/tree/main/src) on GitHub and commit the changes with a message. Each page is a file in `src/pages`.
+1. [Wait for the build](https://github.com/Dezudio/dezudio-website/actions/workflows/build.yml) to finish.
+1. Review the changes on the [test site](https://test.dezudio.com) or the [backup test site](https://dezudio.netlify.app).
+1. Keep editing until the changes are ready to go live.
+1. [Create a release](https://github.com/Dezudio/dezudio-website/releases/new) with a version number one higher than the last, e.g., v4 to v5. The title and description are optional.
+1. [Wait for the deployment](https://github.com/Dezudio/dezudio-website/actions/workflows/deploy.yml) to finish.
+1. Review the changes on the [production site](https://www.dezudio.com).
 
-## Working on the code
+## Working on the Code
 
 See [DEVELOPMENT.md](DEVELOPMENT.md) to run the site on your own computer and preview changes before publishing them.
 
 ## Troubleshooting
 
-### Site not building or deploying
+### Site Not Building or Deploying
 
-Check the [GitHub Status Dashboard](https://www.githubstatus.com/) and make sure GitHub Actions is ok
+Check the [GitHub Status](https://www.githubstatus.com/) page to see whether GitHub Actions is having problems.
